@@ -1,0 +1,90 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-matsurigoto-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiMatsurigoto",
+  "ontologySha256": "0f63fa22c57b85434044b87801586552d2b2166f51cb4f54e57aeebc4bfb9028",
+  "ontologyMetadataSha256": "f7863eb37a0664ad67509a01b74a8b38e0580aed3cdc5ebcb7a08c365b454ae2",
+  "sdkTreeSha256": "0e9980dbde8155564f78f63d9a5fc8e86d6f3e1195ceffa076361372187e448a",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "ee1145a344f87e9eb9c1b7762edb63b51219c3024503a1b95987200cef5ea511"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "4a73c04d51d76a269b7bd2786b13f0ca7ecb2498394d2cae0d76ba810b743d9f"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "57770a4e1ff50db33786c608bbfe2f654c55ea49ee16d0356387522cd721fe7d"
+    },
+    {
+      "path": "sdk/ontology/actions/finalizeTaxAssessment.ts",
+      "sha256": "9e3fa031d612e8d81b8ed5a050039084d309e1c3ade626b859d226de4104107a"
+    },
+    {
+      "path": "sdk/ontology/actions/publishGovernancePost.ts",
+      "sha256": "783a5053c21e0c36570465dc3751ce98cae827d516b22e7fa114f9397eb3ce84"
+    },
+    {
+      "path": "sdk/ontology/actions/reconcileBenefitDisbursement.ts",
+      "sha256": "84ae360d7780f9994466ff2df8c10b46045a1194c88003fbb73469b57b62b206"
+    },
+    {
+      "path": "sdk/ontology/actions/revokeCredential.ts",
+      "sha256": "103538b1b1af424194a8610e532fb8e6f45577603c992b2be66c6d4af99a38ca"
+    },
+    {
+      "path": "sdk/ontology/actions/signServiceExecution.ts",
+      "sha256": "e7f440202a78a1602b70ab7bf8dc8fe4a838d9a7303b7b8f6bad83ad1cfd3adf"
+    },
+    {
+      "path": "sdk/ontology/actions/verifyCivilEntry.ts",
+      "sha256": "85e3fcdf242e1280b66fff506b7b0227f5597d619a3ffe7f9c3ca641b19ee78b"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "1796a2cee7e5dd7ee366d189bad6053e7779e7b1a9a8fcfd3a2959ce878a69f8"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "d171f7e5a6aa6320e0f4415795b72f53de6fd1e9b25c2058aaa32b22a1abc20c"
+    },
+    {
+      "path": "sdk/ontology/objects/BenefitDisbursement.ts",
+      "sha256": "1ccac411a356eeb94f11fd2a3ed43c4776844f1497ab18aa10bcba84e3e10008"
+    },
+    {
+      "path": "sdk/ontology/objects/CivilRegistryEntry.ts",
+      "sha256": "f278cb044043056e7fbe0b849e423ebad9f388059d30f92fd9e27e17dbaa3652"
+    },
+    {
+      "path": "sdk/ontology/objects/CredentialGrant.ts",
+      "sha256": "569ccab0ab13688246d63426393a4c17786edab2dbfc45317e6d5018cce7d5bf"
+    },
+    {
+      "path": "sdk/ontology/objects/GovernancePost.ts",
+      "sha256": "7f8d9effe7f6c260a732b9dfcb5a72aa1037579caecbc90acfca812a91d15634"
+    },
+    {
+      "path": "sdk/ontology/objects/ServiceExecution.ts",
+      "sha256": "6ea1394518b75776e4e513badc2751443ee8601a6033612b128147c97398723b"
+    },
+    {
+      "path": "sdk/ontology/objects/TaxAssessment.ts",
+      "sha256": "a789e1df1d295b17e5f6f41221f02651fa9f6aa773bcd90354a0ce16b0b3e970"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
