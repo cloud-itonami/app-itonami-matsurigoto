@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace publishGovernancePost {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -41,14 +47,26 @@ export namespace publishGovernancePost {
       nullable: false;
       type: 'string';
     };
-    isSigned: {
-      displayName: 'IsSigned';
+    isPublished: {
+      displayName: 'IsPublished';
       multiplicity: false;
       nullable: false;
       type: 'boolean';
     };
-    postContent: {
-      displayName: 'PostContent';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    postCategory: {
+      displayName: 'PostCategory';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    publicationDigest: {
+      displayName: 'PublicationDigest';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -56,8 +74,14 @@ export namespace publishGovernancePost {
     publishedAt: {
       displayName: 'PublishedAt';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'timestamp';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -71,18 +95,14 @@ export namespace publishGovernancePost {
       nullable: false;
       type: 'string';
     };
-    voteWeight: {
-      displayName: 'VoteWeight';
-      multiplicity: false;
-      nullable: true;
-      type: 'integer';
-    };
   };
 
   /**
-   * Publishes a signed governance post to the mesh for transparent public statecraft documentation.
+   * Publishes a governance post on-chain, making the statecraft history or procedure standard publicly transparent.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
@@ -93,23 +113,27 @@ export namespace publishGovernancePost {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isSigned: ActionParam.PrimitiveType<'boolean'>;
+    readonly isPublished: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly postContent: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly publishedAt: ActionParam.PrimitiveType<'timestamp'>;
+    readonly postCategory: ActionParam.PrimitiveType<'string'>;
+
+    readonly publicationDigest: ActionParam.PrimitiveType<'string'>;
+
+    readonly publishedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
-
-    readonly voteWeight?: ActionParam.PrimitiveType<'integer'> | null;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Publishes a signed governance post to the mesh for transparent public statecraft documentation.
+     * Publishes a governance post on-chain, making the statecraft history or procedure standard publicly transparent.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: publishGovernancePost.Params,
@@ -124,28 +148,31 @@ export namespace publishGovernancePost {
 }
 
 /**
- * Publishes a signed governance post to the mesh for transparent public statecraft documentation.
+ * Publishes a governance post on-chain, making the statecraft history or procedure standard publicly transparent.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} isSigned
- * @param {ActionParam.PrimitiveType<"string">} postContent
- * @param {ActionParam.PrimitiveType<"timestamp">} publishedAt
+ * @param {ActionParam.PrimitiveType<"boolean">} isPublished
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} postCategory
+ * @param {ActionParam.PrimitiveType<"string">} publicationDigest
+ * @param {ActionParam.PrimitiveType<"timestamp">} [publishedAt]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
- * @param {ActionParam.PrimitiveType<"integer">} [voteWeight]
  */
 export interface publishGovernancePost extends ActionDefinition<publishGovernancePost.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'publishGovernancePost';
-    description: 'Publishes a signed governance post to the mesh for transparent public statecraft documentation.';
+    description: 'Publishes a governance post on-chain, making the statecraft history or procedure standard publicly transparent.';
     displayName: 'Publish Governance Post';
     modifiedEntities: {
       GovernancePost: {

@@ -2,6 +2,8 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { ServiceExecution } from './ServiceExecution.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,31 +19,40 @@ import type {
 
 export namespace TaxAssessment {
   export type PropertyKeys =
-    | 'assessmentCode'
+    | 'assessmentPeriod'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
-    | 'fiscalYear'
     | 'governanceStatus'
     | 'isFinalized'
-    | 'issuedAt'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'taxableAmount'
     | 'updatedAt'
     | 'validationDigest'
     | 'withholdingRate';
 
   export interface Links {
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
     readonly executions: ServiceExecution.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AssessmentCode'
+     *   display name: 'AssessmentPeriod'
      */
-    readonly assessmentCode: $PropType['string'] | undefined;
+    readonly assessmentPeriod: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -69,12 +80,6 @@ export namespace TaxAssessment {
     /**
      *   property status: active
      *
-     *   display name: 'FiscalYear'
-     */
-    readonly fiscalYear: $PropType['integer'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
@@ -87,9 +92,15 @@ export namespace TaxAssessment {
     /**
      *   property status: active
      *
-     *   display name: 'IssuedAt'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly issuedAt: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -144,7 +155,7 @@ export interface TaxAssessment extends $ObjectTypeDefinition {
     strictProps: TaxAssessment.StrictProps;
     requiredProps: 'entityId';
     apiName: 'TaxAssessment';
-    description: 'A tax assessment record produced by the tax_assess module, representing a calculated obligation under Japanese withholding or income tax procedures.';
+    description: 'A tax assessment record produced by the tax_collect module, representing a computed obligation under Japanese withholding or income tax procedures.';
     displayName: 'Tax Assessment';
     icon: {
       type: 'blueprint';
@@ -153,13 +164,15 @@ export interface TaxAssessment extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
       executions: $ObjectMetadata.Link<ServiceExecution, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -168,9 +181,15 @@ export interface TaxAssessment extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'AssessmentCode'
+       *   display name: 'AssessmentPeriod'
        */
-      assessmentCode: $PropertyDef<'string', 'nullable', 'single'>;
+      assessmentPeriod: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -198,12 +217,6 @@ export interface TaxAssessment extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'FiscalYear'
-       */
-      fiscalYear: $PropertyDef<'integer', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
@@ -216,9 +229,15 @@ export interface TaxAssessment extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IssuedAt'
+       *   display name: 'OntologyVerificationState'
        */
-      issuedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

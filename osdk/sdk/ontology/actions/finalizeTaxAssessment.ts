@@ -11,10 +11,16 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace finalizeTaxAssessment {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    assessmentCode: {
-      displayName: 'AssessmentCode';
+    assessmentPeriod: {
+      displayName: 'AssessmentPeriod';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     createdAt: {
@@ -41,12 +47,6 @@ export namespace finalizeTaxAssessment {
       nullable: false;
       type: 'string';
     };
-    fiscalYear: {
-      displayName: 'FiscalYear';
-      multiplicity: false;
-      nullable: true;
-      type: 'integer';
-    };
     governanceStatus: {
       displayName: 'GovernanceStatus';
       multiplicity: false;
@@ -59,11 +59,17 @@ export namespace finalizeTaxAssessment {
       nullable: true;
       type: 'boolean';
     };
-    issuedAt: {
-      displayName: 'IssuedAt';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     taxableAmount: {
       displayName: 'TaxableAmount';
@@ -92,10 +98,12 @@ export namespace finalizeTaxAssessment {
   };
 
   /**
-   * Marks a tax assessment as finalized, locking it from further revision and triggering downstream withholding calculations.
+   * Locks a tax assessment record, computing its validation digest and marking it as final for downstream execution.
    */
   export interface Params {
-    readonly assessmentCode: ActionParam.PrimitiveType<'string'>;
+    readonly assessmentPeriod: ActionParam.PrimitiveType<'string'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -105,13 +113,13 @@ export namespace finalizeTaxAssessment {
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly fiscalYear?: ActionParam.PrimitiveType<'integer'> | null;
-
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
     readonly isFinalized?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly issuedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly taxableAmount: ActionParam.PrimitiveType<'double'>;
 
@@ -125,7 +133,7 @@ export namespace finalizeTaxAssessment {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Marks a tax assessment as finalized, locking it from further revision and triggering downstream withholding calculations.
+     * Locks a tax assessment record, computing its validation digest and marking it as final for downstream execution.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: finalizeTaxAssessment.Params,
@@ -140,21 +148,22 @@ export namespace finalizeTaxAssessment {
 }
 
 /**
- * Marks a tax assessment as finalized, locking it from further revision and triggering downstream withholding calculations.
+ * Locks a tax assessment record, computing its validation digest and marking it as final for downstream execution.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} assessmentCode
+ * @param {ActionParam.PrimitiveType<"string">} assessmentPeriod
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"integer">} [fiscalYear]
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"boolean">} [isFinalized]
- * @param {ActionParam.PrimitiveType<"timestamp">} [issuedAt]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"double">} taxableAmount
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
@@ -163,7 +172,7 @@ export namespace finalizeTaxAssessment {
 export interface finalizeTaxAssessment extends ActionDefinition<finalizeTaxAssessment.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'finalizeTaxAssessment';
-    description: 'Marks a tax assessment as finalized, locking it from further revision and triggering downstream withholding calculations.';
+    description: 'Locks a tax assessment record, computing its validation digest and marking it as final for downstream execution.';
     displayName: 'Finalize Tax Assessment';
     modifiedEntities: {
       TaxAssessment: {

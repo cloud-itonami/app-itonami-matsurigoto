@@ -11,10 +11,16 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace reconcileBenefitDisbursement {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    benefitProgram: {
-      displayName: 'BenefitProgram';
+    benefitProgramCode: {
+      displayName: 'BenefitProgramCode';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     createdAt: {
@@ -62,13 +68,25 @@ export namespace reconcileBenefitDisbursement {
     isReconciled: {
       displayName: 'IsReconciled';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'boolean';
     };
-    paymentMethod: {
-      displayName: 'PaymentMethod';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
+      type: 'string';
+    };
+    reconciliationDigest: {
+      displayName: 'ReconciliationDigest';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -86,10 +104,12 @@ export namespace reconcileBenefitDisbursement {
   };
 
   /**
-   * Reconciles a benefit disbursement against payment records and marks it as confirmed.
+   * Reconciles a benefit disbursement against the ledger, confirming the amount and marking it as settled.
    */
   export interface Params {
-    readonly benefitProgram: ActionParam.PrimitiveType<'string'>;
+    readonly benefitProgramCode: ActionParam.PrimitiveType<'string'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -105,9 +125,13 @@ export namespace reconcileBenefitDisbursement {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isReconciled?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly isReconciled: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly paymentMethod: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly reconciliationDigest?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +141,7 @@ export namespace reconcileBenefitDisbursement {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Reconciles a benefit disbursement against payment records and marks it as confirmed.
+     * Reconciles a benefit disbursement against the ledger, confirming the amount and marking it as settled.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: reconcileBenefitDisbursement.Params,
@@ -132,13 +156,14 @@ export namespace reconcileBenefitDisbursement {
 }
 
 /**
- * Reconciles a benefit disbursement against payment records and marks it as confirmed.
+ * Reconciles a benefit disbursement against the ledger, confirming the amount and marking it as settled.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} benefitProgram
+ * @param {ActionParam.PrimitiveType<"string">} benefitProgramCode
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"timestamp">} [disbursedAt]
  * @param {ActionParam.PrimitiveType<"double">} disbursementAmount
@@ -146,15 +171,17 @@ export namespace reconcileBenefitDisbursement {
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isReconciled]
- * @param {ActionParam.PrimitiveType<"string">} paymentMethod
+ * @param {ActionParam.PrimitiveType<"boolean">} isReconciled
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [reconciliationDigest]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface reconcileBenefitDisbursement extends ActionDefinition<reconcileBenefitDisbursement.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'reconcileBenefitDisbursement';
-    description: 'Reconciles a benefit disbursement against payment records and marks it as confirmed.';
+    description: 'Reconciles a benefit disbursement against the ledger, confirming the amount and marking it as settled.';
     displayName: 'Reconcile Benefit Disbursement';
     modifiedEntities: {
       BenefitDisbursement: {

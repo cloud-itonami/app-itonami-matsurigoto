@@ -17,23 +17,32 @@ import type {
 
 export namespace GovernancePost {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isSigned'
-    | 'postContent'
+    | 'isPublished'
+    | 'ontologyVerificationState'
+    | 'postCategory'
+    | 'publicationDigest'
     | 'publishedAt'
+    | 'repositoryAnchorId'
     | 'updatedAt'
-    | 'validationDigest'
-    | 'voteWeight';
+    | 'validationDigest';
 
   export interface Links {
-    readonly execution: $SingleLinkAccessor<ServiceExecution>;
+    readonly recordedExecutions: ServiceExecution.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -67,21 +76,39 @@ export namespace GovernancePost {
     /**
      *   property status: active
      *
-     *   display name: 'IsSigned'
+     *   display name: 'IsPublished'
      */
-    readonly isSigned: $PropType['boolean'] | undefined;
+    readonly isPublished: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PostContent'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly postContent: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'PostCategory'
+     */
+    readonly postCategory: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'PublicationDigest'
+     */
+    readonly publicationDigest: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'PublishedAt'
      */
     readonly publishedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -94,12 +121,6 @@ export namespace GovernancePost {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'VoteWeight'
-     */
-    readonly voteWeight: $PropType['integer'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -130,7 +151,7 @@ export interface GovernancePost extends $ObjectTypeDefinition {
     strictProps: GovernancePost.StrictProps;
     requiredProps: 'entityId';
     apiName: 'GovernancePost';
-    description: 'An authority-bearing social post emitted by the matsurigoto actor, documenting statecraft history or procedural standards for transparent public governance.';
+    description: 'An authority-bearing governance post published by the matsurigoto actor, documenting statecraft history or procedural standards.';
     displayName: 'Governance Post';
     icon: {
       type: 'blueprint';
@@ -139,18 +160,24 @@ export interface GovernancePost extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      execution: $ObjectMetadata.Link<ServiceExecution, false>;
+      recordedExecutions: $ObjectMetadata.Link<ServiceExecution, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -184,21 +211,39 @@ export interface GovernancePost extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsSigned'
+       *   display name: 'IsPublished'
        */
-      isSigned: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isPublished: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PostContent'
+       *   display name: 'OntologyVerificationState'
        */
-      postContent: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'PostCategory'
+       */
+      postCategory: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'PublicationDigest'
+       */
+      publicationDigest: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'PublishedAt'
        */
       publishedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -211,12 +256,6 @@ export interface GovernancePost extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'VoteWeight'
-       */
-      voteWeight: $PropertyDef<'integer', 'nullable', 'single'>;
     };
     rid: 'ri.GovernancePost';
     status: 'ACTIVE';

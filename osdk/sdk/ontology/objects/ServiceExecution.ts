@@ -3,6 +3,8 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { TaxAssessment } from './TaxAssessment.js';
 import type { BenefitDisbursement } from './BenefitDisbursement.js';
+import type { CredentialGrant } from './CredentialGrant.js';
+import type { CivilRegistryEntry } from './CivilRegistryEntry.js';
 import type { GovernancePost } from './GovernancePost.js';
 import type {
   PropertyKeys as $PropertyKeys,
@@ -19,38 +21,42 @@ import type {
 
 export namespace ServiceExecution {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'durationMs'
     | 'egressPermitted'
     | 'entityId'
     | 'executedAt'
+    | 'executionDigest'
     | 'executionMode'
-    | 'executionTopic'
     | 'governanceStatus'
     | 'isSigned'
-    | 'moduleRef'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'serviceProcedureCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
     readonly assessment: $SingleLinkAccessor<TaxAssessment>;
     readonly disbursements: BenefitDisbursement.ObjectSet;
-    readonly posts: GovernancePost.ObjectSet;
+    readonly documentedEntries: CivilRegistryEntry.ObjectSet;
+    readonly grant: $SingleLinkAccessor<CredentialGrant>;
+    readonly post: $SingleLinkAccessor<GovernancePost>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CreatedAt'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly createdAt: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'DurationMs'
+     *   display name: 'CreatedAt'
      */
-    readonly durationMs: $PropType['integer'] | undefined;
+    readonly createdAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -72,15 +78,15 @@ export namespace ServiceExecution {
     /**
      *   property status: active
      *
-     *   display name: 'ExecutionMode'
+     *   display name: 'ExecutionDigest'
      */
-    readonly executionMode: $PropType['string'] | undefined;
+    readonly executionDigest: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ExecutionTopic'
+     *   display name: 'ExecutionMode'
      */
-    readonly executionTopic: $PropType['string'] | undefined;
+    readonly executionMode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -96,9 +102,21 @@ export namespace ServiceExecution {
     /**
      *   property status: active
      *
-     *   display name: 'ModuleRef'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly moduleRef: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ServiceProcedureCode'
+     */
+    readonly serviceProcedureCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -141,7 +159,7 @@ export interface ServiceExecution extends $ObjectTypeDefinition {
     strictProps: ServiceExecution.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ServiceExecution';
-    description: 'An executed service slice representing a completed government service operation, signed and emitted as an authority-bearing artifact.';
+    description: 'An executed service slice record conforming to the serviceExecution lexicon, representing a completed public-service operation.';
     displayName: 'Service Execution';
     icon: {
       type: 'blueprint';
@@ -150,15 +168,17 @@ export interface ServiceExecution extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       assessment: $ObjectMetadata.Link<TaxAssessment, false>;
       disbursements: $ObjectMetadata.Link<BenefitDisbursement, true>;
-      posts: $ObjectMetadata.Link<GovernancePost, true>;
+      documentedEntries: $ObjectMetadata.Link<CivilRegistryEntry, true>;
+      grant: $ObjectMetadata.Link<CredentialGrant, false>;
+      post: $ObjectMetadata.Link<GovernancePost, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -167,15 +187,15 @@ export interface ServiceExecution extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CreatedAt'
+       *   display name: 'CanonicalTargetId'
        */
-      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'DurationMs'
+       *   display name: 'CreatedAt'
        */
-      durationMs: $PropertyDef<'integer', 'nullable', 'single'>;
+      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,15 +217,15 @@ export interface ServiceExecution extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ExecutionMode'
+       *   display name: 'ExecutionDigest'
        */
-      executionMode: $PropertyDef<'string', 'nullable', 'single'>;
+      executionDigest: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ExecutionTopic'
+       *   display name: 'ExecutionMode'
        */
-      executionTopic: $PropertyDef<'string', 'nullable', 'single'>;
+      executionMode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -221,9 +241,21 @@ export interface ServiceExecution extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ModuleRef'
+       *   display name: 'OntologyVerificationState'
        */
-      moduleRef: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ServiceProcedureCode'
+       */
+      serviceProcedureCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

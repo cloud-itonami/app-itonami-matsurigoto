@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { CivilRegistryEntry } from './CivilRegistryEntry.js';
-import type { BenefitDisbursement } from './BenefitDisbursement.js';
+import type { ServiceExecution } from './ServiceExecution.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,25 +17,33 @@ import type {
 
 export namespace CredentialGrant {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'credentialType'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isActive'
-    | 'issuingAuthority'
+    | 'grantedAt'
+    | 'grantedSubject'
+    | 'isRevoked'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'signatureDigest'
     | 'updatedAt'
-    | 'validationDigest'
-    | 'validFrom'
-    | 'validUntil';
+    | 'validationDigest';
 
   export interface Links {
-    readonly disbursements: BenefitDisbursement.ObjectSet;
-    readonly sourceEntry: $SingleLinkAccessor<CivilRegistryEntry>;
+    readonly authorizedExecutions: ServiceExecution.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -76,15 +83,39 @@ export namespace CredentialGrant {
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
+     *   display name: 'GrantedAt'
      */
-    readonly isActive: $PropType['boolean'] | undefined;
+    readonly grantedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IssuingAuthority'
+     *   display name: 'GrantedSubject'
      */
-    readonly issuingAuthority: $PropType['string'] | undefined;
+    readonly grantedSubject: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'IsRevoked'
+     */
+    readonly isRevoked: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SignatureDigest'
+     */
+    readonly signatureDigest: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -97,18 +128,6 @@ export namespace CredentialGrant {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ValidFrom'
-     */
-    readonly validFrom: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ValidUntil'
-     */
-    readonly validUntil: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -139,7 +158,7 @@ export interface CredentialGrant extends $ObjectTypeDefinition {
     strictProps: CredentialGrant.StrictProps;
     requiredProps: 'entityId';
     apiName: 'CredentialGrant';
-    description: 'A credential issuance record produced by the credential_issue module, representing an official authorization or certification granted to an entity.';
+    description: 'A credential issuance record from the credential_issue module, representing a signed capability grant under the mesh-runtime key.';
     displayName: 'Credential Grant';
     icon: {
       type: 'blueprint';
@@ -148,19 +167,24 @@ export interface CredentialGrant extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      disbursements: $ObjectMetadata.Link<BenefitDisbursement, true>;
-      sourceEntry: $ObjectMetadata.Link<CivilRegistryEntry, false>;
+      authorizedExecutions: $ObjectMetadata.Link<ServiceExecution, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -200,15 +224,39 @@ export interface CredentialGrant extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
+       *   display name: 'GrantedAt'
        */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      grantedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IssuingAuthority'
+       *   display name: 'GrantedSubject'
        */
-      issuingAuthority: $PropertyDef<'string', 'nullable', 'single'>;
+      grantedSubject: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'IsRevoked'
+       */
+      isRevoked: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SignatureDigest'
+       */
+      signatureDigest: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -221,18 +269,6 @@ export interface CredentialGrant extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ValidFrom'
-       */
-      validFrom: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ValidUntil'
-       */
-      validUntil: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
     rid: 'ri.CredentialGrant';
     status: 'ACTIVE';

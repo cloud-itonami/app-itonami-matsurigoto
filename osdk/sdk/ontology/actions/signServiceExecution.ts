@@ -11,17 +11,17 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace signServiceExecution {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
-    };
-    durationMs: {
-      displayName: 'DurationMs';
-      multiplicity: false;
-      nullable: true;
-      type: 'integer';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -41,14 +41,14 @@ export namespace signServiceExecution {
       nullable: true;
       type: 'timestamp';
     };
-    executionMode: {
-      displayName: 'ExecutionMode';
+    executionDigest: {
+      displayName: 'ExecutionDigest';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    executionTopic: {
-      displayName: 'ExecutionTopic';
+    executionMode: {
+      displayName: 'ExecutionMode';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -65,8 +65,20 @@ export namespace signServiceExecution {
       nullable: false;
       type: 'boolean';
     };
-    moduleRef: {
-      displayName: 'ModuleRef';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    serviceProcedureCode: {
+      displayName: 'ServiceProcedureCode';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -86,12 +98,12 @@ export namespace signServiceExecution {
   };
 
   /**
-   * Applies a mesh-runtime signature to a service execution artifact, making it authority-bearing for publication.
+   * Cryptographically signs a service execution record using the actor's mesh-runtime key.
    */
   export interface Params {
-    readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly durationMs?: ActionParam.PrimitiveType<'integer'> | null;
+    readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -99,15 +111,19 @@ export namespace signServiceExecution {
 
     readonly executedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly executionMode: ActionParam.PrimitiveType<'string'>;
+    readonly executionDigest: ActionParam.PrimitiveType<'string'>;
 
-    readonly executionTopic: ActionParam.PrimitiveType<'string'>;
+    readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
     readonly isSigned: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly moduleRef: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly serviceProcedureCode: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +133,7 @@ export namespace signServiceExecution {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Applies a mesh-runtime signature to a service execution artifact, making it authority-bearing for publication.
+     * Cryptographically signs a service execution record using the actor's mesh-runtime key.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: signServiceExecution.Params,
@@ -132,29 +148,31 @@ export namespace signServiceExecution {
 }
 
 /**
- * Applies a mesh-runtime signature to a service execution artifact, making it authority-bearing for publication.
+ * Cryptographically signs a service execution record using the actor's mesh-runtime key.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"integer">} [durationMs]
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"timestamp">} [executedAt]
+ * @param {ActionParam.PrimitiveType<"string">} executionDigest
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"string">} executionTopic
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"boolean">} isSigned
- * @param {ActionParam.PrimitiveType<"string">} moduleRef
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} serviceProcedureCode
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface signServiceExecution extends ActionDefinition<signServiceExecution.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'signServiceExecution';
-    description: 'Applies a mesh-runtime signature to a service execution artifact, making it authority-bearing for publication.';
+    description: "Cryptographically signs a service execution record using the actor's mesh-runtime key.";
     displayName: 'Sign Service Execution';
     modifiedEntities: {
       ServiceExecution: {

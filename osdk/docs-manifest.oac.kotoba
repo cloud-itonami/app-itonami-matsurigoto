@@ -1,0 +1,36 @@
+; Markdown Documentation OaC Manifest for cloud-itonami/app-itonami-matsurigoto
+; Metadata + SHA-256 index only (full-text-held: false, ADR-0093 safe).
+
+(ontology cloud.itonami.matsurigotopublicservice.docs
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:authority "cloud-itonami/app-itonami-matsurigoto")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
+  (:md-count 4)
+  (:full-text-held false)
+
+  (instance :gov/DocumentationArtifact :md/doc-1
+    (:md/path "AGENTS.md")
+    (:md/role :doc)
+    (:md/bytes 18399)
+    (:md/sha256 "396999d4eef3863a17fe8ac4a239e95a7ff3c2142823c94e768985e10086dba0"))
+
+  (instance :gov/DocumentationArtifact :md/doc-2
+    (:md/path "README.md")
+    (:md/role :readme)
+    (:md/bytes 323)
+    (:md/sha256 "a4acad076adef2e0c81113c402627e2e1e64cb78ba7dda40721baea9baf1367a"))
+
+  (instance :gov/DocumentationArtifact :md/doc-3
+    (:md/path "ROADMAP-R1.md")
+    (:md/role :doc)
+    (:md/bytes 10601)
+    (:md/sha256 "dc385c1439841328a0e07f4496c4d20ac521190dc14e3fc9a88fed2640ac7d04"))
+
+  (instance :gov/DocumentationArtifact :md/doc-4
+    (:md/path "scripts/WASM.md")
+    (:md/role :doc)
+    (:md/bytes 3463)
+    (:md/sha256 "997bba187386016830e8b8ad363da57e3074d577772d044aa3aa02d89cdf73cb"))
+
+)

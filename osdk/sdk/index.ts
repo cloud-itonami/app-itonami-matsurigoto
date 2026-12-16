@@ -15,7 +15,9 @@ export {
   BenefitDisbursement,
   CivilRegistryEntry,
   CredentialGrant,
+  RepositoryAnchor,
   GovernancePost,
+  SekaiShushuDomain,
   ServiceExecution,
   TaxAssessment,
 } from './ontology/objects.js';
