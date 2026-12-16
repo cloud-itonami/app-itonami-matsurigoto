@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace revokeCredential {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -47,16 +53,40 @@ export namespace revokeCredential {
       nullable: false;
       type: 'string';
     };
-    isActive: {
-      displayName: 'IsActive';
+    grantedAt: {
+      displayName: 'GrantedAt';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'timestamp';
     };
-    issuingAuthority: {
-      displayName: 'IssuingAuthority';
+    grantedSubject: {
+      displayName: 'GrantedSubject';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    isRevoked: {
+      displayName: 'IsRevoked';
+      multiplicity: false;
+      nullable: false;
+      type: 'boolean';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    signatureDigest: {
+      displayName: 'SignatureDigest';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -71,24 +101,14 @@ export namespace revokeCredential {
       nullable: false;
       type: 'string';
     };
-    validFrom: {
-      displayName: 'ValidFrom';
-      multiplicity: false;
-      nullable: false;
-      type: 'timestamp';
-    };
-    validUntil: {
-      displayName: 'ValidUntil';
-      multiplicity: false;
-      nullable: true;
-      type: 'timestamp';
-    };
   };
 
   /**
-   * Revokes an active credential grant, setting its active status to false and recording the revocation timestamp.
+   * Revokes an active credential grant, invalidating the associated signing capability.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly credentialType: ActionParam.PrimitiveType<'string'>;
@@ -101,23 +121,27 @@ export namespace revokeCredential {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isActive?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly grantedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly issuingAuthority: ActionParam.PrimitiveType<'string'>;
+    readonly grantedSubject: ActionParam.PrimitiveType<'string'>;
+
+    readonly isRevoked: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly signatureDigest?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
-
-    readonly validFrom: ActionParam.PrimitiveType<'timestamp'>;
-
-    readonly validUntil?: ActionParam.PrimitiveType<'timestamp'> | null;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Revokes an active credential grant, setting its active status to false and recording the revocation timestamp.
+     * Revokes an active credential grant, invalidating the associated signing capability.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: revokeCredential.Params,
@@ -132,29 +156,32 @@ export namespace revokeCredential {
 }
 
 /**
- * Revokes an active credential grant, setting its active status to false and recording the revocation timestamp.
+ * Revokes an active credential grant, invalidating the associated signing capability.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"string">} credentialType
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isActive]
- * @param {ActionParam.PrimitiveType<"string">} issuingAuthority
+ * @param {ActionParam.PrimitiveType<"timestamp">} [grantedAt]
+ * @param {ActionParam.PrimitiveType<"string">} grantedSubject
+ * @param {ActionParam.PrimitiveType<"boolean">} isRevoked
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} [signatureDigest]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
- * @param {ActionParam.PrimitiveType<"timestamp">} validFrom
- * @param {ActionParam.PrimitiveType<"timestamp">} [validUntil]
  */
 export interface revokeCredential extends ActionDefinition<revokeCredential.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'revokeCredential';
-    description: 'Revokes an active credential grant, setting its active status to false and recording the revocation timestamp.';
+    description: 'Revokes an active credential grant, invalidating the associated signing capability.';
     displayName: 'Revoke Credential';
     modifiedEntities: {
       CredentialGrant: {

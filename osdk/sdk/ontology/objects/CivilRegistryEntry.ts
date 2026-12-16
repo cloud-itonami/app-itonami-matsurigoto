@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { CredentialGrant } from './CredentialGrant.js';
+import type { ServiceExecution } from './ServiceExecution.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,30 +17,33 @@ import type {
 
 export namespace CivilRegistryEntry {
   export type PropertyKeys =
-    | 'certificateCount'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
+    | 'entryType'
     | 'executionMode'
     | 'governanceStatus'
+    | 'issuedAt'
     | 'isVerified'
     | 'jurisdictionCode'
-    | 'recordType'
-    | 'registrationDate'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verificationDigest';
 
   export interface Links {
-    readonly credentials: CredentialGrant.ObjectSet;
+    readonly execution: $SingleLinkAccessor<ServiceExecution>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CertificateCount'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly certificateCount: $PropType['integer'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -62,6 +65,12 @@ export namespace CivilRegistryEntry {
     /**
      *   property status: active
      *
+     *   display name: 'EntryType'
+     */
+    readonly entryType: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -71,6 +80,12 @@ export namespace CivilRegistryEntry {
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'IssuedAt'
+     */
+    readonly issuedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -86,15 +101,15 @@ export namespace CivilRegistryEntry {
     /**
      *   property status: active
      *
-     *   display name: 'RecordType'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly recordType: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RegistrationDate'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly registrationDate: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -107,6 +122,12 @@ export namespace CivilRegistryEntry {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerificationDigest'
+     */
+    readonly verificationDigest: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -137,7 +158,7 @@ export interface CivilRegistryEntry extends $ObjectTypeDefinition {
     strictProps: CivilRegistryEntry.StrictProps;
     requiredProps: 'entityId';
     apiName: 'CivilRegistryEntry';
-    description: 'A vital record entry managed by the civil_registry module, covering birth, death, marriage, and other civil status events.';
+    description: 'A vital record entry issued through the civil_registry module, conforming to the vitalRecord lexicon.';
     displayName: 'Civil Registry Entry';
     icon: {
       type: 'blueprint';
@@ -146,13 +167,13 @@ export interface CivilRegistryEntry extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      credentials: $ObjectMetadata.Link<CredentialGrant, true>;
+      execution: $ObjectMetadata.Link<ServiceExecution, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -161,9 +182,9 @@ export interface CivilRegistryEntry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CertificateCount'
+       *   display name: 'CanonicalTargetId'
        */
-      certificateCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -185,6 +206,12 @@ export interface CivilRegistryEntry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EntryType'
+       */
+      entryType: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -194,6 +221,12 @@ export interface CivilRegistryEntry extends $ObjectTypeDefinition {
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'IssuedAt'
+       */
+      issuedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -209,15 +242,15 @@ export interface CivilRegistryEntry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'RecordType'
+       *   display name: 'OntologyVerificationState'
        */
-      recordType: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RegistrationDate'
+       *   display name: 'RepositoryAnchorId'
        */
-      registrationDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -230,6 +263,12 @@ export interface CivilRegistryEntry extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerificationDigest'
+       */
+      verificationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.CivilRegistryEntry';
     status: 'ACTIVE';

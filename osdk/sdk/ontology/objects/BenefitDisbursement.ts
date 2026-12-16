@@ -2,7 +2,6 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { ServiceExecution } from './ServiceExecution.js';
-import type { CredentialGrant } from './CredentialGrant.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,7 +17,8 @@ import type {
 
 export namespace BenefitDisbursement {
   export type PropertyKeys =
-    | 'benefitProgram'
+    | 'benefitProgramCode'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'disbursedAt'
     | 'disbursementAmount'
@@ -27,12 +27,13 @@ export namespace BenefitDisbursement {
     | 'executionMode'
     | 'governanceStatus'
     | 'isReconciled'
-    | 'paymentMethod'
+    | 'ontologyVerificationState'
+    | 'reconciliationDigest'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly authorizingCredential: $SingleLinkAccessor<CredentialGrant>;
     readonly execution: $SingleLinkAccessor<ServiceExecution>;
   }
 
@@ -40,9 +41,15 @@ export namespace BenefitDisbursement {
     /**
      *   property status: active
      *
-     *   display name: 'BenefitProgram'
+     *   display name: 'BenefitProgramCode'
      */
-    readonly benefitProgram: $PropType['string'] | undefined;
+    readonly benefitProgramCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -94,9 +101,21 @@ export namespace BenefitDisbursement {
     /**
      *   property status: active
      *
-     *   display name: 'PaymentMethod'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly paymentMethod: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ReconciliationDigest'
+     */
+    readonly reconciliationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -139,7 +158,7 @@ export interface BenefitDisbursement extends $ObjectTypeDefinition {
     strictProps: BenefitDisbursement.StrictProps;
     requiredProps: 'entityId';
     apiName: 'BenefitDisbursement';
-    description: 'A benefit payment record produced by the benefit_disburse module, representing a government disbursement to a recipient.';
+    description: 'A disbursement record from the benefit_disburse module, tracking public benefit payments to eligible recipients.';
     displayName: 'Benefit Disbursement';
     icon: {
       type: 'blueprint';
@@ -148,13 +167,12 @@ export interface BenefitDisbursement extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      authorizingCredential: $ObjectMetadata.Link<CredentialGrant, false>;
       execution: $ObjectMetadata.Link<ServiceExecution, false>;
     };
     pluralDisplayName: '';
@@ -164,9 +182,15 @@ export interface BenefitDisbursement extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'BenefitProgram'
+       *   display name: 'BenefitProgramCode'
        */
-      benefitProgram: $PropertyDef<'string', 'nullable', 'single'>;
+      benefitProgramCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -218,9 +242,21 @@ export interface BenefitDisbursement extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'PaymentMethod'
+       *   display name: 'OntologyVerificationState'
        */
-      paymentMethod: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ReconciliationDigest'
+       */
+      reconciliationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

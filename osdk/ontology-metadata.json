@@ -2,7 +2,7 @@
   "actionTypes": {
     "finalize-tax-assessment": {
       "apiName": "finalize-tax-assessment",
-      "description": "Marks a tax assessment as finalized, locking it from further revision and triggering downstream withholding calculations.",
+      "description": "Locks a tax assessment record, computing its validation digest and marking it as final for downstream execution.",
       "displayName": "Finalize Tax Assessment",
       "operations": [
         {
@@ -11,13 +11,22 @@
         }
       ],
       "parameters": {
-        "assessmentCode": {
+        "assessmentPeriod": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "AssessmentCode",
+          "displayName": "AssessmentPeriod",
           "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -73,15 +82,6 @@
               }
             }
           }
-        },
-        "fiscalYear": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "FiscalYear",
-          "required": false,
-          "typeClasses": []
         },
         "governanceStatus": {
           "dataType": {
@@ -127,12 +127,21 @@
           "required": false,
           "typeClasses": []
         },
-        "issuedAt": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "timestamp"
+            "type": "string"
           },
           "description": "",
-          "displayName": "IssuedAt",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -178,7 +187,7 @@
     },
     "publish-governance-post": {
       "apiName": "publish-governance-post",
-      "description": "Publishes a signed governance post to the mesh for transparent public statecraft documentation.",
+      "description": "Publishes a governance post on-chain, making the statecraft history or procedure standard publicly transparent.",
       "displayName": "Publish Governance Post",
       "operations": [
         {
@@ -187,6 +196,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -276,21 +294,39 @@
             }
           }
         },
-        "isSigned": {
+        "isPublished": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsSigned",
+          "displayName": "IsPublished",
           "required": true,
           "typeClasses": []
         },
-        "postContent": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "PostContent",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "postCategory": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "PostCategory",
+          "required": true,
+          "typeClasses": []
+        },
+        "publicationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "PublicationDigest",
           "required": true,
           "typeClasses": []
         },
@@ -300,7 +336,16 @@
           },
           "description": "",
           "displayName": "PublishedAt",
-          "required": true,
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -320,15 +365,6 @@
           "displayName": "ValidationDigest",
           "required": true,
           "typeClasses": []
-        },
-        "voteWeight": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "VoteWeight",
-          "required": false,
-          "typeClasses": []
         }
       },
       "rid": "ri.action.publish-governance-post",
@@ -336,7 +372,7 @@
     },
     "reconcile-benefit-disbursement": {
       "apiName": "reconcile-benefit-disbursement",
-      "description": "Reconciles a benefit disbursement against payment records and marks it as confirmed.",
+      "description": "Reconciles a benefit disbursement against the ledger, confirming the amount and marking it as settled.",
       "displayName": "Reconcile Benefit Disbursement",
       "operations": [
         {
@@ -345,13 +381,22 @@
         }
       ],
       "parameters": {
-        "benefitProgram": {
+        "benefitProgramCode": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "BenefitProgram",
+          "displayName": "BenefitProgramCode",
           "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -467,16 +512,34 @@
           },
           "description": "",
           "displayName": "IsReconciled",
-          "required": false,
+          "required": true,
           "typeClasses": []
         },
-        "paymentMethod": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "PaymentMethod",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "reconciliationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ReconciliationDigest",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -503,7 +566,7 @@
     },
     "revoke-credential": {
       "apiName": "revoke-credential",
-      "description": "Revokes an active credential grant, setting its active status to false and recording the revocation timestamp.",
+      "description": "Revokes an active credential grant, invalidating the associated signing capability.",
       "displayName": "Revoke Credential",
       "operations": [
         {
@@ -512,6 +575,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -610,22 +682,58 @@
             }
           }
         },
-        "isActive": {
+        "grantedAt": {
           "dataType": {
-            "type": "boolean"
+            "type": "timestamp"
           },
           "description": "",
-          "displayName": "IsActive",
+          "displayName": "GrantedAt",
           "required": false,
           "typeClasses": []
         },
-        "issuingAuthority": {
+        "grantedSubject": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "IssuingAuthority",
+          "displayName": "GrantedSubject",
           "required": true,
+          "typeClasses": []
+        },
+        "isRevoked": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsRevoked",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "signatureDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SignatureDigest",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -634,24 +742,6 @@
           },
           "description": "",
           "displayName": "UpdatedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "validFrom": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "ValidFrom",
-          "required": true,
-          "typeClasses": []
-        },
-        "validUntil": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "ValidUntil",
           "required": false,
           "typeClasses": []
         },
@@ -670,7 +760,7 @@
     },
     "sign-service-execution": {
       "apiName": "sign-service-execution",
-      "description": "Applies a mesh-runtime signature to a service execution artifact, making it authority-bearing for publication.",
+      "description": "Cryptographically signs a service execution record using the actor's mesh-runtime key.",
       "displayName": "Sign Service Execution",
       "operations": [
         {
@@ -679,6 +769,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -686,15 +785,6 @@
           "description": "",
           "displayName": "CreatedAt",
           "required": true,
-          "typeClasses": []
-        },
-        "durationMs": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "DurationMs",
-          "required": false,
           "typeClasses": []
         },
         "egressPermitted": {
@@ -724,6 +814,15 @@
           "required": false,
           "typeClasses": []
         },
+        "executionDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionDigest",
+          "required": true,
+          "typeClasses": []
+        },
         "executionMode": {
           "dataType": {
             "type": "string"
@@ -750,15 +849,6 @@
               }
             }
           }
-        },
-        "executionTopic": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ExecutionTopic",
-          "required": true,
-          "typeClasses": []
         },
         "governanceStatus": {
           "dataType": {
@@ -804,12 +894,30 @@
           "required": true,
           "typeClasses": []
         },
-        "moduleRef": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ModuleRef",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "serviceProcedureCode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ServiceProcedureCode",
           "required": true,
           "typeClasses": []
         },
@@ -837,8 +945,8 @@
     },
     "verify-civil-entry": {
       "apiName": "verify-civil-entry",
-      "description": "Verifies a civil registry entry against source documents and marks it as confirmed for certificate issuance.",
-      "displayName": "Verify Civil Registry Entry",
+      "description": "Verifies a civil registry entry against the issuing authority, producing a verification digest attestation.",
+      "displayName": "Verify Civil Entry",
       "operations": [
         {
           "objectTypeApiName": "CivilRegistryEntry",
@@ -846,12 +954,12 @@
         }
       ],
       "parameters": {
-        "certificateCount": {
+        "canonicalTargetId": {
           "dataType": {
-            "type": "integer"
+            "type": "string"
           },
           "description": "",
-          "displayName": "CertificateCount",
+          "displayName": "CanonicalTargetId",
           "required": false,
           "typeClasses": []
         },
@@ -879,6 +987,15 @@
           },
           "description": "",
           "displayName": "EntityId",
+          "required": true,
+          "typeClasses": []
+        },
+        "entryType": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntryType",
           "required": true,
           "typeClasses": []
         },
@@ -950,6 +1067,15 @@
           },
           "description": "",
           "displayName": "IsVerified",
+          "required": true,
+          "typeClasses": []
+        },
+        "issuedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "IssuedAt",
           "required": false,
           "typeClasses": []
         },
@@ -962,22 +1088,22 @@
           "required": true,
           "typeClasses": []
         },
-        "recordType": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "RecordType",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
           "typeClasses": []
         },
-        "registrationDate": {
+        "repositoryAnchorId": {
           "dataType": {
-            "type": "timestamp"
+            "type": "string"
           },
           "description": "",
-          "displayName": "RegistrationDate",
-          "required": true,
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -997,6 +1123,15 @@
           "displayName": "ValidationDigest",
           "required": true,
           "typeClasses": []
+        },
+        "verificationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "VerificationDigest",
+          "required": false,
+          "typeClasses": []
         }
       },
       "rid": "ri.action.verify-civil-entry",
@@ -1005,117 +1140,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-matsurigoto under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "BenefitDisbursement": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1128,17 +1255,8 @@
           "cardinality": "ONE",
           "displayName": "execution",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.ServiceExecution.execution-produced-benefit.BenefitDisbursement",
+          "linkTypeRid": "ri.ServiceExecution.service-execution-produces-disbursement.BenefitDisbursement",
           "objectTypeApiName": "ServiceExecution",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "authorizingCredential",
-          "cardinality": "ONE",
-          "displayName": "authorizingCredential",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.CredentialGrant.credential-authorizes-disbursement.BenefitDisbursement",
-          "objectTypeApiName": "CredentialGrant",
           "status": "ACTIVE"
         }
       ],
@@ -1146,7 +1264,7 @@
         "aliases": [],
         "apiName": "BenefitDisbursement",
         "datasources": [],
-        "description": "A benefit payment record produced by the benefit_disburse module, representing a government disbursement to a recipient.",
+        "description": "A disbursement record from the benefit_disburse module, tracking public benefit payments to eligible recipients.",
         "displayName": "Benefit Disbursement",
         "icon": {
           "color": "#2D72D2",
@@ -1156,12 +1274,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "benefitProgram": {
+          "benefitProgramCode": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "BenefitProgram",
-            "rid": "ri.BenefitDisbursement.benefitProgram",
+            "displayName": "BenefitProgramCode",
+            "rid": "ri.BenefitDisbursement.benefitProgramCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.BenefitDisbursement.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1264,12 +1394,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "paymentMethod": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "PaymentMethod",
-            "rid": "ri.BenefitDisbursement.paymentMethod",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.BenefitDisbursement.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "reconciliationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ReconciliationDigest",
+            "rid": "ri.BenefitDisbursement.reconciliationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.BenefitDisbursement.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1310,7 +1464,7 @@
     "CivilRegistryEntry": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1319,11 +1473,12 @@
       },
       "linkTypes": [
         {
-          "apiName": "credentials",
-          "cardinality": "MANY",
-          "displayName": "credentials",
-          "linkTypeRid": "ri.CivilRegistryEntry.civil-entry-for-credential.CredentialGrant",
-          "objectTypeApiName": "CredentialGrant",
+          "apiName": "execution",
+          "cardinality": "ONE",
+          "displayName": "execution",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.ServiceExecution.service-execution-documents-entry.CivilRegistryEntry",
+          "objectTypeApiName": "ServiceExecution",
           "status": "ACTIVE"
         }
       ],
@@ -1331,7 +1486,7 @@
         "aliases": [],
         "apiName": "CivilRegistryEntry",
         "datasources": [],
-        "description": "A vital record entry managed by the civil_registry module, covering birth, death, marriage, and other civil status events.",
+        "description": "A vital record entry issued through the civil_registry module, conforming to the vitalRecord lexicon.",
         "displayName": "Civil Registry Entry",
         "icon": {
           "color": "#2D72D2",
@@ -1341,12 +1496,12 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "certificateCount": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "CertificateCount",
-            "rid": "ri.CivilRegistryEntry.certificateCount",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.CivilRegistryEntry.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1389,6 +1544,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "entryType": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntryType",
+            "rid": "ri.CivilRegistryEntry.entryType",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "executionMode": {
             "dataType": {
               "type": "string"
@@ -1425,6 +1592,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "issuedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "IssuedAt",
+            "rid": "ri.CivilRegistryEntry.issuedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "jurisdictionCode": {
             "dataType": {
               "type": "string"
@@ -1437,24 +1616,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "recordType": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "RecordType",
-            "rid": "ri.CivilRegistryEntry.recordType",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.CivilRegistryEntry.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "registrationDate": {
+          "repositoryAnchorId": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "RegistrationDate",
-            "rid": "ri.CivilRegistryEntry.registrationDate",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.CivilRegistryEntry.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1484,6 +1663,18 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
+          },
+          "verificationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "VerificationDigest",
+            "rid": "ri.CivilRegistryEntry.verificationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
           }
         },
         "rid": "ri.CivilRegistryEntry",
@@ -1495,7 +1686,7 @@
     "CredentialGrant": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1504,20 +1695,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "sourceEntry",
-          "cardinality": "ONE",
-          "displayName": "sourceEntry",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.CivilRegistryEntry.civil-entry-for-credential.CredentialGrant",
-          "objectTypeApiName": "CivilRegistryEntry",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "disbursements",
+          "apiName": "authorizedExecutions",
           "cardinality": "MANY",
-          "displayName": "disbursements",
-          "linkTypeRid": "ri.CredentialGrant.credential-authorizes-disbursement.BenefitDisbursement",
-          "objectTypeApiName": "BenefitDisbursement",
+          "displayName": "authorizedExecutions",
+          "linkTypeRid": "ri.CredentialGrant.credential-grant-authorizes-execution.ServiceExecution",
+          "objectTypeApiName": "ServiceExecution",
           "status": "ACTIVE"
         }
       ],
@@ -1525,7 +1707,7 @@
         "aliases": [],
         "apiName": "CredentialGrant",
         "datasources": [],
-        "description": "A credential issuance record produced by the credential_issue module, representing an official authorization or certification granted to an entity.",
+        "description": "A credential issuance record from the credential_issue module, representing a signed capability grant under the mesh-runtime key.",
         "displayName": "Credential Grant",
         "icon": {
           "color": "#2D72D2",
@@ -1535,6 +1717,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.CredentialGrant.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1607,24 +1801,72 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isActive": {
+          "grantedAt": {
             "dataType": {
-              "type": "boolean"
+              "type": "timestamp"
             },
-            "displayName": "IsActive",
-            "rid": "ri.CredentialGrant.isActive",
+            "displayName": "GrantedAt",
+            "rid": "ri.CredentialGrant.grantedAt",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "issuingAuthority": {
+          "grantedSubject": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "IssuingAuthority",
-            "rid": "ri.CredentialGrant.issuingAuthority",
+            "displayName": "GrantedSubject",
+            "rid": "ri.CredentialGrant.grantedSubject",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "isRevoked": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsRevoked",
+            "rid": "ri.CredentialGrant.isRevoked",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.CredentialGrant.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.CredentialGrant.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "signatureDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SignatureDigest",
+            "rid": "ri.CredentialGrant.signatureDigest",
             "status": {
               "type": "active"
             },
@@ -1637,30 +1879,6 @@
             },
             "displayName": "UpdatedAt",
             "rid": "ri.CredentialGrant.updatedAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "validFrom": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "ValidFrom",
-            "rid": "ri.CredentialGrant.validFrom",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "validUntil": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "ValidUntil",
-            "rid": "ri.CredentialGrant.validUntil",
             "status": {
               "type": "active"
             },
@@ -1689,7 +1907,7 @@
     "GovernancePost": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1698,11 +1916,10 @@
       },
       "linkTypes": [
         {
-          "apiName": "execution",
-          "cardinality": "ONE",
-          "displayName": "execution",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.ServiceExecution.execution-documented-in-post.GovernancePost",
+          "apiName": "recordedExecutions",
+          "cardinality": "MANY",
+          "displayName": "recordedExecutions",
+          "linkTypeRid": "ri.GovernancePost.governance-post-records-execution.ServiceExecution",
           "objectTypeApiName": "ServiceExecution",
           "status": "ACTIVE"
         }
@@ -1711,7 +1928,7 @@
         "aliases": [],
         "apiName": "GovernancePost",
         "datasources": [],
-        "description": "An authority-bearing social post emitted by the matsurigoto actor, documenting statecraft history or procedural standards for transparent public governance.",
+        "description": "An authority-bearing governance post published by the matsurigoto actor, documenting statecraft history or procedural standards.",
         "displayName": "Governance Post",
         "icon": {
           "color": "#2D72D2",
@@ -1721,6 +1938,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.GovernancePost.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1781,24 +2010,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isSigned": {
+          "isPublished": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsSigned",
-            "rid": "ri.GovernancePost.isSigned",
+            "displayName": "IsPublished",
+            "rid": "ri.GovernancePost.isPublished",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "postContent": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "PostContent",
-            "rid": "ri.GovernancePost.postContent",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.GovernancePost.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "postCategory": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "PostCategory",
+            "rid": "ri.GovernancePost.postCategory",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "publicationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "PublicationDigest",
+            "rid": "ri.GovernancePost.publicationDigest",
             "status": {
               "type": "active"
             },
@@ -1811,6 +2064,18 @@
             },
             "displayName": "PublishedAt",
             "rid": "ri.GovernancePost.publishedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.GovernancePost.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1840,18 +2105,6 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
-          },
-          "voteWeight": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "VoteWeight",
-            "rid": "ri.GovernancePost.voteWeight",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
           }
         },
         "rid": "ri.GovernancePost",
@@ -1863,7 +2116,7 @@
     "ServiceExecution": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1884,15 +2137,33 @@
           "apiName": "disbursements",
           "cardinality": "MANY",
           "displayName": "disbursements",
-          "linkTypeRid": "ri.ServiceExecution.execution-produced-benefit.BenefitDisbursement",
+          "linkTypeRid": "ri.ServiceExecution.service-execution-produces-disbursement.BenefitDisbursement",
           "objectTypeApiName": "BenefitDisbursement",
           "status": "ACTIVE"
         },
         {
-          "apiName": "posts",
+          "apiName": "grant",
+          "cardinality": "ONE",
+          "displayName": "grant",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.CredentialGrant.credential-grant-authorizes-execution.ServiceExecution",
+          "objectTypeApiName": "CredentialGrant",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "documentedEntries",
           "cardinality": "MANY",
-          "displayName": "posts",
-          "linkTypeRid": "ri.ServiceExecution.execution-documented-in-post.GovernancePost",
+          "displayName": "documentedEntries",
+          "linkTypeRid": "ri.ServiceExecution.service-execution-documents-entry.CivilRegistryEntry",
+          "objectTypeApiName": "CivilRegistryEntry",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "post",
+          "cardinality": "ONE",
+          "displayName": "post",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.GovernancePost.governance-post-records-execution.ServiceExecution",
           "objectTypeApiName": "GovernancePost",
           "status": "ACTIVE"
         }
@@ -1901,7 +2172,7 @@
         "aliases": [],
         "apiName": "ServiceExecution",
         "datasources": [],
-        "description": "An executed service slice representing a completed government service operation, signed and emitted as an authority-bearing artifact.",
+        "description": "An executed service slice record conforming to the serviceExecution lexicon, representing a completed public-service operation.",
         "displayName": "Service Execution",
         "icon": {
           "color": "#2D72D2",
@@ -1911,24 +2182,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "createdAt": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "CreatedAt",
-            "rid": "ri.ServiceExecution.createdAt",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ServiceExecution.canonicalTargetId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "durationMs": {
+          "createdAt": {
             "dataType": {
-              "type": "integer"
+              "type": "timestamp"
             },
-            "displayName": "DurationMs",
-            "rid": "ri.ServiceExecution.durationMs",
+            "displayName": "CreatedAt",
+            "rid": "ri.ServiceExecution.createdAt",
             "status": {
               "type": "active"
             },
@@ -1971,24 +2242,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "executionMode": {
+          "executionDigest": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ExecutionMode",
-            "rid": "ri.ServiceExecution.executionMode",
+            "displayName": "ExecutionDigest",
+            "rid": "ri.ServiceExecution.executionDigest",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "executionTopic": {
+          "executionMode": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ExecutionTopic",
-            "rid": "ri.ServiceExecution.executionTopic",
+            "displayName": "ExecutionMode",
+            "rid": "ri.ServiceExecution.executionMode",
             "status": {
               "type": "active"
             },
@@ -2019,12 +2290,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "moduleRef": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ModuleRef",
-            "rid": "ri.ServiceExecution.moduleRef",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ServiceExecution.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ServiceExecution.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "serviceProcedureCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ServiceProcedureCode",
+            "rid": "ri.ServiceExecution.serviceProcedureCode",
             "status": {
               "type": "active"
             },
@@ -2065,7 +2360,7 @@
     "TaxAssessment": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -2080,13 +2375,31 @@
           "linkTypeRid": "ri.TaxAssessment.tax-assessment-for-execution.ServiceExecution",
           "objectTypeApiName": "ServiceExecution",
           "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.matsurigoto-public-service-to-repository-anchor.TaxAssessment",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.matsurigoto-public-service-to-canonical-parent.TaxAssessment",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
+          "status": "ACTIVE"
         }
       ],
       "objectType": {
         "aliases": [],
         "apiName": "TaxAssessment",
         "datasources": [],
-        "description": "A tax assessment record produced by the tax_assess module, representing a calculated obligation under Japanese withholding or income tax procedures.",
+        "description": "A tax assessment record produced by the tax_collect module, representing a computed obligation under Japanese withholding or income tax procedures.",
         "displayName": "Tax Assessment",
         "icon": {
           "color": "#2D72D2",
@@ -2096,12 +2409,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "assessmentCode": {
+          "assessmentPeriod": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "AssessmentCode",
-            "rid": "ri.TaxAssessment.assessmentCode",
+            "displayName": "AssessmentPeriod",
+            "rid": "ri.TaxAssessment.assessmentPeriod",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.TaxAssessment.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -2156,18 +2481,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "fiscalYear": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "FiscalYear",
-            "rid": "ri.TaxAssessment.fiscalYear",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "governanceStatus": {
             "dataType": {
               "type": "string"
@@ -2192,12 +2505,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "issuedAt": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "IssuedAt",
-            "rid": "ri.TaxAssessment.issuedAt",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.TaxAssessment.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.TaxAssessment.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -2258,54 +2583,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "matsurigotoPublicServiceGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "matsurigotoPublicServiceGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.matsurigoto-public-service-to-repository-anchor.TaxAssessment",
+          "objectTypeApiName": "TaxAssessment",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "matsurigotoPublicServiceDomainItems",
+          "cardinality": "MANY",
+          "displayName": "matsurigotoPublicServiceDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.matsurigoto-public-service-to-canonical-parent.TaxAssessment",
+          "objectTypeApiName": "TaxAssessment",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiMatsurigoto",
-    "description": "Government service execution ontology covering tax collection, civil registry, corporate registry, credential issuance, benefit disbursement, and social governance artifacts for the Itonami public-ser",
+    "description": "Governed ontology for the matsurigoto public-service actor covering tax assessment, civil registry, benefit disbursement, credential grants, service execution, and governance posts.",
     "displayName": "Matsurigoto Public Service Ontology",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-matsurigoto-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

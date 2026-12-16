@@ -6,117 +6,137 @@
   (:version 1)
   (:schema-version "kotoba/oac/v1")
   (:status :active-companion)
-  (:as-of "2026-12-15")
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
   (:authority "cloud-itonami/app-itonami-matsurigoto")
   (:iri-base "https://itonami.cloud/ns/matsurigoto-public-service#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
 
   (class :matsurigoto-public-service/TaxAssessment
     (:extends [:kotoba/Resource])
-    (:implements [:matsurigoto-public-service/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :matsurigoto-public-service/entityId)
-    (:required [:matsurigoto-public-service/entityId :matsurigoto-public-service/assessmentCode :matsurigoto-public-service/taxableAmount :matsurigoto-public-service/withholdingRate :matsurigoto-public-service/fiscalYear :matsurigoto-public-service/isFinalized :matsurigoto-public-service/issuedAt])
-    (:invariant "A TaxObligation may only be created from a TaxAssessment where isFinalized is true.")
-    (:meaning "Represents a binding fiscal obligation derived from a finalized tax assessment under Japanese withholding procedures."))
+    (:required [:matsurigoto-public-service/entityId :matsurigoto-public-service/assessmentPeriod :matsurigoto-public-service/taxableAmount :matsurigoto-public-service/withholdingRate :matsurigoto-public-service/isFinalized])
+    (:invariant "A TaxAssessment must have a non-empty validationDigest before isFinalized can be true.")
+    (:meaning "Represents a computed tax obligation under Japanese withholding procedures."))
 
   (class :matsurigoto-public-service/CivilRegistryEntry
     (:extends [:kotoba/Resource])
-    (:implements [:matsurigoto-public-service/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :matsurigoto-public-service/entityId)
-    (:required [:matsurigoto-public-service/entityId :matsurigoto-public-service/recordType :matsurigoto-public-service/registrationDate :matsurigoto-public-service/jurisdictionCode :matsurigoto-public-service/isVerified :matsurigoto-public-service/certificateCount])
-    (:invariant "A VitalRecord must have a non-null registrationDate and a valid jurisdictionCode.")
-    (:meaning "Encapsulates the civil status event data governed by the civil_registry module and projected via the vitalRecord lexicon."))
-
-  (class :matsurigoto-public-service/ServiceExecution
-    (:extends [:kotoba/Resource])
-    (:implements [:matsurigoto-public-service/DomainGovernedArtifact])
-    (:primary-key :matsurigoto-public-service/entityId)
-    (:required [:matsurigoto-public-service/entityId :matsurigoto-public-service/executionTopic :matsurigoto-public-service/moduleRef :matsurigoto-public-service/isSigned :matsurigoto-public-service/executedAt :matsurigoto-public-service/durationMs])
-    (:invariant "An artifact is only considered signed when isSigned is true and a valid signature is present.")
-    (:meaning "Represents an authority-bearing artifact that has been cryptographically signed under the mesh-runtime key per ADR-2605231525."))
-
-  (class :matsurigoto-public-service/CredentialGrant
-    (:extends [:kotoba/Resource])
-    (:implements [:matsurigoto-public-service/DomainGovernedArtifact])
-    (:primary-key :matsurigoto-public-service/entityId)
-    (:required [:matsurigoto-public-service/entityId :matsurigoto-public-service/credentialType :matsurigoto-public-service/issuingAuthority :matsurigoto-public-service/validFrom :matsurigoto-public-service/validUntil :matsurigoto-public-service/isActive])
-    (:invariant "A ServiceStandard must reference a valid COFOG classification code.")
-    (:meaning "Defines a COFOG-classed public service standard with an official spec-basis, used to govern service execution behavior."))
+    (:required [:matsurigoto-public-service/entityId :matsurigoto-public-service/entryType :matsurigoto-public-service/jurisdictionCode :matsurigoto-public-service/isVerified :matsurigoto-public-service/verificationDigest :matsurigoto-public-service/issuedAt])
+    (:invariant "A CivilRegistryEntry must have isVerified true before its verificationDigest is considered valid.")
+    (:meaning "Represents a vital record entry conforming to the vitalRecord lexicon."))
 
   (class :matsurigoto-public-service/BenefitDisbursement
     (:extends [:kotoba/Resource])
-    (:implements [:matsurigoto-public-service/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :matsurigoto-public-service/entityId)
-    (:required [:matsurigoto-public-service/entityId :matsurigoto-public-service/benefitProgram :matsurigoto-public-service/disbursementAmount :matsurigoto-public-service/paymentMethod :matsurigoto-public-service/disbursedAt :matsurigoto-public-service/isReconciled])
-    (:invariant "GovernanceAuthority actions require Council Lv6+ approval and operator authorization.")
-    (:meaning "Embodies the sovereign governance authority under which matsurigoto operates as a public-service actor within the Itonami Kingdom governance"))
+    (:required [:matsurigoto-public-service/entityId :matsurigoto-public-service/benefitProgramCode :matsurigoto-public-service/disbursementAmount :matsurigoto-public-service/isReconciled :matsurigoto-public-service/reconciliationDigest :matsurigoto-public-service/disbursedAt])
+    (:invariant "A BenefitDisbursement must have disbursementAmount greater than zero and isReconciled false until reconciliation completes.")
+    (:meaning "Represents a public benefit payment to an eligible recipient."))
+
+  (class :matsurigoto-public-service/CredentialGrant
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :matsurigoto-public-service/entityId)
+    (:required [:matsurigoto-public-service/entityId :matsurigoto-public-service/credentialType :matsurigoto-public-service/grantedSubject :matsurigoto-public-service/isRevoked :matsurigoto-public-service/signatureDigest :matsurigoto-public-service/grantedAt])
+    (:invariant "A CredentialGrant must have isRevoked false and a non-empty signatureDigest to be considered active.")
+    (:meaning "Represents a signed capability grant under the mesh-runtime key."))
+
+  (class :matsurigoto-public-service/ServiceExecution
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :matsurigoto-public-service/entityId)
+    (:required [:matsurigoto-public-service/entityId :matsurigoto-public-service/serviceProcedureCode :matsurigoto-public-service/isSigned :matsurigoto-public-service/executionDigest :matsurigoto-public-service/executedAt])
+    (:invariant "A ServiceExecution must have executionMode set and isSigned true before it can be referenced by a GovernancePost.")
+    (:meaning "Represents an executed public-service operation conforming to the serviceExecution lexicon."))
 
   (class :matsurigoto-public-service/GovernancePost
     (:extends [:kotoba/Resource])
-    (:implements [:matsurigoto-public-service/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :matsurigoto-public-service/entityId)
-    (:required [:matsurigoto-public-service/entityId :matsurigoto-public-service/postContent :matsurigoto-public-service/isSigned :matsurigoto-public-service/publishedAt :matsurigoto-public-service/voteWeight])
-    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
-    (:meaning "An authority-bearing social post emitted by the matsurigoto actor, documenting statecraft history or procedural standards for transparent public governance."))
+    (:required [:matsurigoto-public-service/entityId :matsurigoto-public-service/postCategory :matsurigoto-public-service/isPublished :matsurigoto-public-service/publicationDigest :matsurigoto-public-service/publishedAt])
+    (:invariant "A GovernancePost must have isPublished true and a non-empty publicationDigest to be considered transparently published.")
+    (:meaning "Represents an authority-bearing governance post published by the actor."))
 
   (relation :matsurigoto-public-service/taxAssessmentForExecution
     (:from :matsurigoto-public-service/TaxAssessment)
     (:to :matsurigoto-public-service/ServiceExecution)
     (:foreign-key :matsurigoto-public-service/entityId))
 
-  (relation :matsurigoto-public-service/civilEntryForCredential
-    (:from :matsurigoto-public-service/CivilRegistryEntry)
-    (:to :matsurigoto-public-service/CredentialGrant)
-    (:foreign-key :matsurigoto-public-service/entityId))
-
-  (relation :matsurigoto-public-service/executionProducedBenefit
+  (relation :matsurigoto-public-service/serviceExecutionProducesDisbursement
     (:from :matsurigoto-public-service/ServiceExecution)
     (:to :matsurigoto-public-service/BenefitDisbursement)
     (:foreign-key :matsurigoto-public-service/entityId))
 
-  (relation :matsurigoto-public-service/executionDocumentedInPost
-    (:from :matsurigoto-public-service/ServiceExecution)
-    (:to :matsurigoto-public-service/GovernancePost)
-    (:foreign-key :matsurigoto-public-service/entityId))
-
-  (relation :matsurigoto-public-service/credentialAuthorizesDisbursement
+  (relation :matsurigoto-public-service/credentialGrantAuthorizesExecution
     (:from :matsurigoto-public-service/CredentialGrant)
-    (:to :matsurigoto-public-service/BenefitDisbursement)
+    (:to :matsurigoto-public-service/ServiceExecution)
     (:foreign-key :matsurigoto-public-service/entityId))
+
+  (relation :matsurigoto-public-service/serviceExecutionDocumentsEntry
+    (:from :matsurigoto-public-service/ServiceExecution)
+    (:to :matsurigoto-public-service/CivilRegistryEntry)
+    (:foreign-key :matsurigoto-public-service/entityId))
+
+  (relation :matsurigoto-public-service/governancePostRecordsExecution
+    (:from :matsurigoto-public-service/GovernancePost)
+    (:to :matsurigoto-public-service/ServiceExecution)
+    (:foreign-key :matsurigoto-public-service/entityId))
+
+  (cross-relation :matsurigoto-public-service/matsurigotoPublicServiceToRepositoryAnchor
+    (:from :matsurigoto-public-service/TaxAssessment)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :matsurigoto-public-service/repositoryAnchorId))
+
+  (cross-relation :matsurigoto-public-service/matsurigotoPublicServiceToCanonicalParent
+    (:from :matsurigoto-public-service/TaxAssessment)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :matsurigoto-public-service/canonicalTargetId))
 
   (action :matsurigoto-public-service/finalize-tax-assessment
     (:target :matsurigoto-public-service/TaxAssessment)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Marks a tax assessment as finalized, locking it from further revision and triggering downstream withholding calculations."))
+    (:meaning "Locks a tax assessment record, computing its validation digest and marking it as final for downstream execution."))
 
   (action :matsurigoto-public-service/verify-civil-entry
     (:target :matsurigoto-public-service/CivilRegistryEntry)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Verifies a civil registry entry against source documents and marks it as confirmed for certificate issuance."))
-
-  (action :matsurigoto-public-service/sign-service-execution
-    (:target :matsurigoto-public-service/ServiceExecution)
-    (:execution-protocol :validate-only-then-execute)
-    (:authority :none-data-only)
-    (:meaning "Applies a mesh-runtime signature to a service execution artifact, making it authority-bearing for publication."))
-
-  (action :matsurigoto-public-service/revoke-credential
-    (:target :matsurigoto-public-service/CredentialGrant)
-    (:execution-protocol :validate-only-then-execute)
-    (:authority :none-data-only)
-    (:meaning "Revokes an active credential grant, setting its active status to false and recording the revocation timestamp."))
+    (:meaning "Verifies a civil registry entry against the issuing authority, producing a verification digest attestation."))
 
   (action :matsurigoto-public-service/reconcile-benefit-disbursement
     (:target :matsurigoto-public-service/BenefitDisbursement)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Reconciles a benefit disbursement against payment records and marks it as confirmed."))
+    (:meaning "Reconciles a benefit disbursement against the ledger, confirming the amount and marking it as settled."))
+
+  (action :matsurigoto-public-service/revoke-credential
+    (:target :matsurigoto-public-service/CredentialGrant)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Revokes an active credential grant, invalidating the associated signing capability."))
+
+  (action :matsurigoto-public-service/sign-service-execution
+    (:target :matsurigoto-public-service/ServiceExecution)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Cryptographically signs a service execution record using the actor's mesh-runtime key."))
 
   (action :matsurigoto-public-service/publish-governance-post
     (:target :matsurigoto-public-service/GovernancePost)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Publishes a signed governance post to the mesh for transparent public statecraft documentation."))
+    (:meaning "Publishes a governance post on-chain, making the statecraft history or procedure standard publicly transparent."))
 
 )
